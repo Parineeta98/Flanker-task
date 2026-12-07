@@ -1,0 +1,17 @@
+{
+  "label": "real",
+  "n_participants": 18,
+  "rt_model_attempts": [
+    {
+      "spec": "(1 + condition | participant)",
+      "method": "powell",
+      "converged": true,
+      "singular": false,
+      "warnings": "",
+      "ok": true
+    }
+  ],
+  "rt_model_used": "(1 + condition | participant)",
+  "bootstrap_failed_draws": 0,
+  "bootstrap_note": "1000 draws run as 4 chunks of 250 (seeds SEED+0..3) and combined"
+}

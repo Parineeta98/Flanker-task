@@ -1,0 +1,4 @@
+condition,n_rt_trials,mean_rt_ms,sd_rt_ms,median_rt_ms,n_accuracy_trials,accuracy,error_rate
+con,1100,621.3108,139.6101,606.956,1153,0.9679,0.0321
+neu,1107,639.6952,146.048,620.929,1153,0.974,0.026
+incon,994,672.8672,147.952,652.497,1157,0.8816,0.1184

@@ -1,0 +1,3 @@
+scenario,n_datasets,mean_estimate_ms,truth_ms,bias_ms,rmse_ms,ci_coverage_of_truth,mean_ci_width_ms,share_not_full_random_slopes,mean_participants_excluded
+with problem participants,200,48.19509642239814,53.96,-5.764903577601864,8.87179394841259,0.82,25.18303620456257,0.23,0.935
+no problem participants,200,48.534132993576605,53.96,-5.425867006423395,7.67053568256871,0.885,24.203525086036997,0.18,0.055

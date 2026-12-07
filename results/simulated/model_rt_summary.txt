@@ -1,0 +1,26 @@
+SIMULATED DATA
+
+Model: rt_ms ~ condition + (1 + condition | participant)
+
+              Mixed Linear Model Regression Results
+==================================================================
+Model:               MixedLM    Dependent Variable:    rt_ms      
+No. Observations:    3201       Method:                REML       
+No. Groups:          29         Scale:                 14601.8458 
+Min. group size:     100        Log-Likelihood:        -19942.0295
+Max. group size:     117        Converged:             Yes        
+Mean group size:     110.4                                        
+------------------------------------------------------------------
+                     Coef.   Std.Err.   z    P>|z|  [0.025  0.975]
+------------------------------------------------------------------
+Intercept            620.770   15.361 40.411 0.000 590.662 650.877
+d_incon               49.250    6.484  7.595 0.000  36.541  61.959
+d_neu                 18.731    5.212  3.594 0.000   8.515  28.947
+Group Var           6457.425   15.916                             
+Group x d_incon Cov  -47.567    4.694                             
+d_incon Var          405.552    2.672                             
+Group x d_neu Cov    155.182                                      
+d_incon x d_neu Cov   79.723                                      
+d_neu Var             19.868                                      
+==================================================================
+

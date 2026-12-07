@@ -2,6 +2,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import random 
 import time
+import csv
+import os
+import sys
+from datetime import datetime
 import interactive_figure 
 import flanker
 from PyQt5.QtWidgets import QApplication, QInputDialog
@@ -9,6 +13,8 @@ from PyQt5.QtWidgets import QApplication, QInputDialog
 def main():
     """the main function to run practice trials, the main Flanker task, and data collection"""
     participant_number = get_participant_number() #to get participant IDs
+    if participant_number is None: # dialog cancelled: stop before anything is shown
+        sys.exit('No participant number entered, experiment not started.')
     interactive_figure.create()
     interactive_figure.fullscreen()
     practice_loop() #to run practice trials
@@ -30,20 +36,20 @@ def rand_target():
     random_target = random.choice(given_target)
     return random_target
 
-def rand_type():
-    '''randomize the input of flanker type'''
-    given_type = ['con','incon','neu']
-    random_type = random.choice(given_type)
-    return random_type
+def rand_condition():
+    '''randomize the flanker condition'''
+    given_conditions = ['con','incon','neu']
+    random_condition = random.choice(given_conditions)
+    return random_condition
 
 # for practice trials' flanker input, to make sure that every combination is presented twice
-def check_practice_counter(target,type,practice_counters):
+def check_practice_counter(target,condition,practice_counters):
     '''this function is to check if the counter for specific target-type combination has reached 2 in practice tests,
     input: 
-    target and type are randomly chosen according to rand_ functions,
+    target and condition are randomly chosen according to rand_ functions,
     practice_counters is the list of counters for each combination during practice '''
     target_index = ['tri','sq'].index(target)
-    type_index = ['con', 'incon', 'neu'].index(type)
+    type_index = ['con', 'incon', 'neu'].index(condition)
     #The .index(): find the index of the first occurrence of a value in a list. 
     if practice_counters[target_index, type_index] < 2: #if this combination has not yet appeared twice
         return True # Combination is valid and can be presented
@@ -51,14 +57,14 @@ def check_practice_counter(target,type,practice_counters):
         return False # Combination has reached the limit, skip it
     
 # for flanker's input generation, to make sure every task-symbol combination is shown 20 times
-def check_counter(target,type,counters):
+def check_counter(target,condition,counters):
     '''this function is to check if the counter for specific target-type combination has reached 20 in flanker task,
     and then to stop generating this combination after 20 trials
     input: 
-    target and type are randomly chosen by according rand_ functions thus no input checks added here,
+    target and condition are randomly chosen by according rand_ functions thus no input checks added here,
     counters is the list of counters for each combination (2X3) during the actual task '''
     target_index = ['tri','sq'].index(target)
-    type_index = ['con', 'incon', 'neu'].index(type)
+    type_index = ['con', 'incon', 'neu'].index(condition)
     #The .index(): find the index of the first occurrence of a value in a list. 
     if counters[target_index, type_index] < 20: #if this combination has not yet received 20 valid responses
         return True # Combination is valid and can be presented
@@ -95,25 +101,36 @@ def is_valid_keypress(key):
 
 def is_correct(target, key):
     """Checks whether the pressed key corresponds to the stimulus:
-    'a' for target triangle, 'l' for target sqaure
+    'a' for target triangle, 'l' for target square
     inputs are actually being checked in this function"""
     if (target == 'tri' and key == 'a') or (target == 'sq' and key == 'l'):
         return True
     else:
         return False
 
-# a function to save trial data to a CSV file, based on Julia example code:
-def save_data(participant_num, trial_num, targets, types, key, RT, accuracy):
-    """Saves the data of a visual search task to csv
-    these inputs are all data from each trial, and they are all lists so input check is not so useful here"""
+# saving data: one row is appended to the CSV right after every trial and forced to disk,
+# so a crash or a closed window loses at most the trial that was running
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+CSV_HEADER = ["participant_number", "trial_number", "block", "target", "type", "key", "reaction_time", "accuracy"]
 
-    combined_data = [participant_num, trial_num, targets, types, key, RT, accuracy] # list of lists/nested list
-    combined_data = list(map(list, zip(*combined_data))) # transposes data (so that there is one var per column)
-    
-    filename = f"flanker_participant_{participant_num[0]}.csv"
-    
-    # Save the list to a CSV file
-    np.savetxt(filename, combined_data, delimiter=',', fmt='%s', header='participant_number, trial_number, target, type, key, reaction_time, accuracy', comments='')
+def create_data_file(participant_num):
+    """Creates data/flanker_participant_<n>.csv with a header and returns its path.
+    If that file already exists (e.g. a restarted session) a timestamp is added, so old data are never overwritten."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    filename = os.path.join(DATA_DIR, f"flanker_participant_{participant_num}.csv")
+    if os.path.exists(filename):
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = os.path.join(DATA_DIR, f"flanker_participant_{participant_num}_{stamp}.csv")
+    with open(filename, "w", newline="") as f:
+        csv.writer(f).writerow(CSV_HEADER)
+    return filename
+
+def save_trial(filename, row):
+    """Appends one trial (a list in CSV_HEADER order) to the data file and flushes it to disk."""
+    with open(filename, "a", newline="") as f:
+        csv.writer(f).writerow(row)
+        f.flush()
+        os.fsync(f.fileno())
 
 def practice_trials():
     '''a demo of one practice program, runs 12 trials in total
@@ -148,16 +165,16 @@ def practice_trials():
         
         # randomize the stimuli type
         target = rand_target()
-        type = rand_type()
+        condition = rand_condition()
 
         # if show all combinations twice, end of practice
         if all(counter == 2 for counter in practice_counters.flatten()):
             break
 
         # if haven't shown all combinations twice, keep on presenting, increment in the counter and total trial number
-        if check_practice_counter(target, type, practice_counters):
+        if check_practice_counter(target, condition, practice_counters):
             target_index = ['tri', 'sq'].index(target)
-            type_index = ['con', 'incon', 'neu'].index(type)
+            type_index = ['con', 'incon', 'neu'].index(condition)
             practice_counters[target_index, type_index] += 1
             practice_trial_num += 1
 
@@ -165,13 +182,13 @@ def practice_trials():
             flanker.showfixation()
 
             # show flanker stimulus for 2.5s
-            flanker.flanker(target, type)
+            flanker.flanker(target, condition)
             interactive_figure.wait_for_interaction(interval=2.5)
             last_keypress = interactive_figure.last_keypress
             # show blank screen for 1s
             show_interval()
 
-            # only add 1 when the reponse in made within 2.5s and response correct
+            # only add 1 when the response in made within 2.5s and response correct
             if is_correct(target, last_keypress):
                 correct_num += 1
             # otherwise the correct_num stays the same
@@ -192,7 +209,7 @@ def practice_loop():
         # repeat the practice
         correct_trial_num = practice_trials()
     #pass the practice test: show good job 
-    positive_feedback_text1 = "Great! You got it right! \n  \n When the target was triangle, the correct response was: A. \n When the target was sqaure, the correct response was: L."
+    positive_feedback_text1 = "Great! You got it right! \n  \n When the target was triangle, the correct response was: A. \n When the target was square, the correct response was: L."
     show_feedback(positive_feedback_text1)
     #show end of practice
     positive_feedback_text2 = "End of practice! \n Start the task when you're ready. "
@@ -208,8 +225,11 @@ def run_experiment(participant_number):
     output: a whole data file containing all info from each trial in the task:
     participant #, trial #, target type, condition type, reaction time, accuracy"""
 
-    # total trial number counter (needs to be reset as 0 once it reaches 60, take a rest):
+    # trial_number counts every presented trial and never resets (needed for trial-order analyses);
+    # trials_since_break is reset at each break; block is 1, 2, 3, ... (a new block starts after each break)
     trial_number = 0
+    trials_since_break = 0
+    block = 1
 
     # counters for trials of different combinations (limit is 20):
     # Initialize counters for each combination of target and type
@@ -231,36 +251,31 @@ def run_experiment(participant_number):
     # Clear the figure.
     interactive_figure.clear()
 
-    # Create lists to note the parameters of each trial, to store data
-    participant_num = []
-    trial_num =[]
-    types =[]
-    targets = []
-    key =[]
-    RT =[]
-    accuracy=[]
+    # Create the data file now, so every trial can be written as soon as it ends
+    data_file = create_data_file(participant_number)
 
     # Main loop for the experiment
-    while trial_number < 60: # 60 is the limit where subjects are suggested to rest, repeat until all counters reach 20
+    while True: # repeat until every target x condition combination has 20 valid responses (break every 60 trials)
         # randomize the stimulus type
         target = rand_target()
-        type = rand_type()
+        condition = rand_condition()
 
         # if show all combinations are shown 20 times -> end of task
         if all(counter == 20 for counter in counters.flatten()):
             break
 
-        if check_counter(target, type, counters): # if not 20 for each counter yet, keep showing stimulus -> continue experiment
+        if check_counter(target, condition, counters): # if not 20 for each counter yet, keep showing stimulus -> continue experiment
 
             # part1: present stimulus
             # show fixation for 0.5s
             flanker.showfixation()
 
             # show flanker stimulus for 2.5s, record time and key
-            flanker.flanker(target, type)
-            start_time = time.time()
+            flanker.flanker(target, condition)
+            interactive_figure.draw() # draw the stimulus first, then start the clock (see README: timing limits)
+            start_time = time.perf_counter() # high-resolution clock, not affected by system clock changes
             interactive_figure.wait_for_interaction(interval=2.5)
-            end_time = time.time()
+            end_time = time.perf_counter()
             last_keypress = interactive_figure.last_keypress
 
             # show blank screen interval for 1s
@@ -277,16 +292,16 @@ def run_experiment(participant_number):
                     reaction_time = -1
                     correctness = -1
                 
-                # if the keypress is vaild, increment in the according counter
+                # if the keypress is valid, increment in the according counter
                 else:
                     if is_correct(target, last_keypress):
                         target_index = ['tri', 'sq'].index(target)
-                        type_index = ['con', 'incon', 'neu'].index(type)
+                        type_index = ['con', 'incon', 'neu'].index(condition)
                         counters[target_index, type_index] += 1
                         correctness = 1
                     else:
                         target_index = ['tri', 'sq'].index(target)
-                        type_index = ['con', 'incon', 'neu'].index(type)
+                        type_index = ['con', 'incon', 'neu'].index(condition)
                         counters[target_index, type_index] += 1
                         correctness = 0
             
@@ -298,32 +313,24 @@ def run_experiment(participant_number):
             
             interactive_figure.clear()
             trial_number += 1
+            trials_since_break += 1
 
-            # add values to the lists for later data storage in csv file
-            
-            participant_num.append(participant_number)
-            trial_num.append(trial_number)
-            targets.append(target)
-            types.append(type)
-            targets.append(target)
-            key.append(last_keypress)
-            RT.append(reaction_time)
-            accuracy.append(correctness)
+            # write this trial to the data file straight away
+            # (target is recorded once per trial; previously it was appended twice, which shifted the target column)
+            save_trial(data_file, [participant_number, trial_number, block, target, condition,
+                                   last_keypress if last_keypress is not None else "", reaction_time, correctness])
 
-            # when total trial number reaches 60, take a break
-            if trial_number % 60 == 0:
+            # every 60 trials, take a break (unless the task is already finished)
+            if trials_since_break == 60 and not all(counter == 20 for counter in counters.flatten()):
                # show break text
                rest_text = "Brilliant! 60 Trials are done!\n Take a rest as long as you want. \n When you're ready, press any key to continue the test."
                show_feedback(rest_text)
-               # change the trial number to restart the loop for flanker task
-               trial_number = 0
+               trials_since_break = 0
+               block += 1
             interactive_figure.clear()
 
         else:
           continue
-        
-        # Save trial data to a CSV file  
-        save_data(participant_num, trial_num, targets, types, key, RT, accuracy)
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,6 @@
+analysis,n_trials,estimate_ms,ci_low,ci_high,model
+"main: mean + 3 SD, rule-based exclusions",3201,49.24989794686707,36.54060510020522,61.959190793528926,(1 + condition | participant)
+fixed 1500 ms upper bound,3234,50.268246472859055,35.22842288083768,65.30807006488044,(1 + condition | participant)
+no participant exclusions,3281,48.57281492914363,36.120937004379606,61.02469285390766,(1 + condition | participant)
+fixed 1500 ms and no participant exclusions,3315,50.4766190652247,35.84123909073916,65.11199903971024,(1 + condition | participant)
+ORACLE: genuine correct trials only (needs hidden labels),3204,54.96470453855685,43.30610639208374,66.62330268502996,(1 + condition | participant)

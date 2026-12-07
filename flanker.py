@@ -13,12 +13,12 @@ def showfixation():
     interactive_figure.wait(interval=0.5)
     interactive_figure.clear()
 
-def flanker(target,type):
+def flanker(target, condition):
     """
     Generate visual stimuli for a flanker task.
 
     Parameters:
-    - type: str, the type of flanker search ('con', 'incon', or 'neu').
+    - condition: str, the flanker condition ('con', 'incon', or 'neu').
     - target: str, the presence of the target ('tri' or 'sq').
 
     Returns:
@@ -26,12 +26,12 @@ def flanker(target,type):
     """
 
     #input check
-    if type not in {'con', 'incon', 'neu'}:
-        raise ValueError("Invalid type input")
+    if condition not in {'con', 'incon', 'neu'}:
+        raise ValueError("Invalid condition input")
     if target not in {'tri', 'sq'}:
         raise ValueError("Invalid target type input")
     
-    if type == 'con':
+    if condition == 'con':
         if target == 'tri':
             #congruent condition, triangle target 
             # Set explicit axis limits
@@ -64,7 +64,7 @@ def flanker(target,type):
             plt.plot(55, 50, marker='s', color='k', markersize=28, markerfacecolor='k', linewidth=0)
             plt.plot(57.5, 50, marker='s', color='k', markersize=28, markerfacecolor='k', linewidth=0)
     
-    elif type == 'incon':
+    elif condition == 'incon':
          if target == 'tri':
             #incongruent condition, triangle target 
             # Set explicit axis limits
@@ -97,7 +97,7 @@ def flanker(target,type):
             plt.plot(55, 50, marker='^', color='k', markersize=28, markerfacecolor='k', linewidth=0)
             plt.plot(57.5, 50, marker='^', color='k', markersize=28, markerfacecolor='k', linewidth=0)
     
-    elif type == 'neu':
+    elif condition == 'neu':
         if target == 'tri':
             #neutral condition, triangle target 
             # Set explicit axis limits

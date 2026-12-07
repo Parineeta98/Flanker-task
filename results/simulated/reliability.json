@@ -1,0 +1,21 @@
+{
+  "label": "simulated",
+  "n_participants": 29,
+  "min_trials_per_condition_per_participant": 27,
+  "splits": 5000,
+  "bootstrap_draws": 1000,
+  "flanker effect (incon - con RT)": {
+    "measure": "flanker effect (incon - con RT)",
+    "split_half_SB": 0.266,
+    "split_range_2.5_97.5": "[-0.225, 0.628]",
+    "odd_even_SB": 0.245,
+    "bootstrap_95CI": "[-0.995, 0.678]"
+  },
+  "mean congruent RT (comparison)": {
+    "measure": "mean congruent RT (comparison)",
+    "split_half_SB": 0.946,
+    "split_range_2.5_97.5": "[0.910, 0.972]",
+    "odd_even_SB": 0.946,
+    "bootstrap_95CI": "[0.832, 0.978]"
+  }
+}

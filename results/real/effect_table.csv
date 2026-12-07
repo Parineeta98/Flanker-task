@@ -1,0 +1,7 @@
+quantity,estimate,95% CI,note
+"Flanker effect, mixed model (ms)",19.4,"[6.0, 32.8]",Wald CI
+"  same, participant-level bootstrap (ms)",19.4,"[5.6, 31.8]",1000 draws
+"Flanker effect, mean of participant differences (ms)",19.0,"[5.0, 33.1]",t(17) = 2.86
+Cohen's d_z (primary standardised effect),0.67,"[0.22, 1.41]",bootstrap over participants
+"Model-based d (trial-level SD, NOT comparable to d_z)",0.14,,effect / SD of single RTs implied by the model
+"Percent slowing, log-RT model (%)",3.6,"[1.4, 5.9]",Wald CI

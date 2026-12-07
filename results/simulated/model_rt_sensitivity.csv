@@ -1,0 +1,5 @@
+analysis,model,scale,estimate,ci_low,ci_high
+fixed 1500 ms upper bound,(1 + condition | participant),ms,50.268246472859055,35.22842288083768,65.30807006488044
+no participant exclusions,(1 + condition | participant),ms,48.57281492914363,36.120937004379606,61.02469285390766
+log(RT): percent effect,(1 | participant),percent,7.950673957160048,6.260830985569665,9.667390135388754
+Gamma GEE (clustered on participant),GEE exchangeable,ms (identity link),48.95556359537861,36.90794789917168,61.00317929158553
