@@ -1,0 +1,7 @@
+trial type,n_trials,share_in_RT_model,n_correct,share_of_correct_kept
+fast guesses,34,0.294,17,0.588
+attention lapses,64,0.25,55,0.291
+disengaged guessing,91,0.088,45,0.178
+timing hiccups (+50 to 250 ms),26,0.923,26,0.923
+genuine task trials (all),3439,0.914,3204,0.981
+"genuine task trials, correct",3204,0.981,3204,0.981

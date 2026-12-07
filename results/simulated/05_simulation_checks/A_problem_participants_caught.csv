@@ -1,0 +1,6 @@
+participant,problem,excluded_by_rule,reason,accuracy
+2,disengaged_midway,False,,0.8583
+6,button_masher,True,accuracy 68% < 75%,0.6833
+23,noisy_machine,False,,0.95
+25,slow_careful,False,,0.9917
+27,capslock_stretch,False,,0.975

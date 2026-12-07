@@ -1,0 +1,36 @@
+{
+  "n_participants": 29,
+  "flanker_effect_ms_model": 49.24989794686707,
+  "flanker_effect_ms_model_ci_wald": [
+    36.54060510020522,
+    61.959190793528926
+  ],
+  "flanker_effect_ms_model_se": 6.484333085031558,
+  "flanker_effect_ms_participant_mean": 49.445382052510716,
+  "flanker_effect_ms_participant_mean_ci_t": [
+    36.71894062184748,
+    62.17182348317395
+  ],
+  "sd_of_participant_effects_ms": 33.457208342088784,
+  "d_z": 1.4778693292921572,
+  "d_z_ci_bootstrap": [
+    1.1455271634925543,
+    2.216131589932901
+  ],
+  "paired_t": 7.958569901647599,
+  "paired_t_df": 28,
+  "paired_t_p": 1.1450346250343418e-08,
+  "d_model_based": 0.33813423357610817,
+  "model_spec_used": "(1 + condition | participant)",
+  "flanker_effect_ms_model_ci_cluster_bootstrap": [
+    37.125808923116416,
+    62.57942871031359
+  ],
+  "bootstrap_draws_ok": 999,
+  "bootstrap_draws_failed": 1,
+  "percent_effect_log_model": 7.950673957160048,
+  "percent_effect_log_model_ci": [
+    6.260830985569665,
+    9.667390135388754
+  ]
+}

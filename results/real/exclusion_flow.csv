@@ -1,0 +1,9 @@
+step,trials_removed,pct_of_presented,participants_affected,note
+Trials presented,,100.0,18,2165 rows
+1. Not a valid response,5.0,0.23,4,"timeout / click / key other than a, l"
+3. Anticipation (RT < 150 ms),2.0,0.09,2,
+4. Errors,94.0,4.34,16,RT model only; kept for accuracy model
+5. Slow outliers (mean + 3 SD per participant),39.0,1.8,18,RT model only
+6. Participants excluded (0),0.0,0.0,0,remaining trials of excluded participants
+= Trials in RT model,,93.53,18,2025 rows
+= Trials in accuracy model,,99.68,18,2158 rows
